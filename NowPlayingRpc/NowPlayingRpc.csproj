@@ -20,6 +20,12 @@
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
   </PropertyGroup>
 
+  <!-- .NET waits for garbage in proportion to the CPU cache size, so memory can grow past 100 MB on a CPU with a large cache.
+       This limit (32 MB) makes it clean up sooner. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows10.0.19041.0'">
+    <RuntimeHostConfigurationOption Include="System.GC.HeapHardLimit" Value="33554432" />
+  </ItemGroup>
+
   <ItemGroup>
     <EmbeddedResource Include="Assets\icon.png" LogicalName="icon.png" />
   </ItemGroup>

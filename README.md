@@ -71,7 +71,35 @@ Use the keys `plexamp`, `spotify`, `apple_music` and `foobar2000`. Then set `sho
 
 ### 2. Build the program
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/download). Then run the command for your operating system.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+**Windows: use the install script**
+
+Run this command in PowerShell, in the repository folder:
+
+```powershell
+.\install.ps1
+```
+
+The script does these steps:
+
+1. It builds the program.
+2. It stops all running copies of the program.
+3. It copies the program to `%LOCALAPPDATA%\Programs\NowPlayingRpc`.
+4. It turns on "Start with system" and adds a Start menu shortcut.
+5. It starts the program.
+
+To update the program, run the script again. The script keeps your config file. It always turns "Start with system" on.
+
+To remove the program:
+
+1. Clear **Start with system** in the tray menu.
+2. Select **Close**.
+3. Delete the folder and the Start menu shortcut.
+
+**Build manually**
+
+Run the command for your operating system.
 
 Windows:
 
